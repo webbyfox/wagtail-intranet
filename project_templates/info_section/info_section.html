@@ -1,0 +1,46 @@
+{% load wagtailcore_tags i18n  %}
+<!-- eu_fund logo at top of page -->
+{% if page.eu_fund and page.eu_fund.display == 'T' %}
+    {% include "components/eu_fund/eu_fund.html" %}
+{% endif %}
+<!-- end eu_fund logo  -->
+<div class="info-section gi-mt-8">
+    <span class="gi-text-gray-700">{{ page.specific_class.get_verbose_name }}</span>
+    <h1 class="gi-heading-xl gi-mb-4">{{ page.title }}</h1>
+    <ul class="gi-list info-section-ul gi-mb-9">
+        {% if containing_department %}
+            <li>
+                <p>
+                
+                </p>
+            </li>
+        {% endif %}
+        {% if page.attribution %}
+            <li>
+                <p>
+                    {% translate "By" %}:&nbsp;
+                    {% for attribution in page.attribution %}
+                        {# djlint:off #}
+                        <a class="gi-link" href="{% pageurl attribution %}">{{ attribution.title }}</a>
+                        {% if not forloop.last %};{% endif %}
+                        {# djlint:on #}
+                    {% endfor %}
+                </p>
+            </li>
+        {% endif %}
+        {% if hide_published_date|default:False is False %}
+            <li>{% translate "Published on" %}: {{ page.first_published_at|date:"j F Y" }}</li>
+        {% endif %}
+        {% comment %} consultations {% endcomment %}
+        {% if page.date_from %}
+            <li>{% translate "Open for submissions from" %}: {{ page.date_from|date:"j F Y" }}</li>
+        {% endif %}
+        {% if page.date_to %}
+            <li>{% translate "Submissions closed" %}: {{ page.date_to|date:"j F Y" }}</li>
+        {% endif %}
+        {% comment %} end of consultations {% endcomment %}
+        {% if hide_published_date|default:False is False %}
+            <li>{% translate "Last updated on" %}: {{ page.published_at|default:page.last_published_at|date:"j F Y" }}</li>
+        {% endif %}
+    </ul>
+</div>

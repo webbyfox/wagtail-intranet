@@ -1,0 +1,151 @@
+{% load static wagtailuserbar wagtailcore_tags wagtailimages_tags i18n wagtailaccessibility_tags %}
+{% wagtail_site as current_site %}
+<!DOCTYPE html>
+{# djlint:off H031 #}
+<html lang="{{ LANGUAGE_CODE }}"
+      class="{% block html_class %} {% endblock html_class %}">
+    <head>
+        <meta charset="utf-8" />
+       
+        {% block meta_tags %}
+            {% block meta_robots %}
+            {% endblock meta_robots %}
+        {% endblock meta_tags %}
+        {% block canonical_link %}
+            {% if page and page.full_url %}<link rel="canonical" href="{{ page.full_url }}" />{% endif %}
+        {% endblock canonical_link %}
+        <title>
+            {% block title_prefix %}
+                {% if current_site and page.pk == current_site.root_page.pk and current_site.site_name %}
+                    {{ current_site.site_name }} |
+                {% endif %}
+            {% endblock title_prefix %}
+            {% block title %}
+                {% if page %}
+                    {% firstof page.seo_title page.title %}
+                {% else %}
+                    {% if page_title %}
+                        {{ page_title }}
+                    {% elif page_type %}
+                        {% translate "Search" %} {{ page_type }}
+                    {% else %}
+                        {% translate "Search gov.ie" %}
+                    {% endif %}
+                {% endif %}
+            {% endblock title %}
+            {% block title_suffix %}
+                {% if current_site and page.pk != current_site.root_page.pk and current_site.site_name %}
+                    | {{ current_site.site_name }}
+                {% endif %}
+            {% endblock title_suffix %}
+        </title>
+        {% if page %}
+            <meta name="description"
+                  content=" {% if page.search_description %} {{ page.search_description }} {% else %} {{ page.listing_summary }} {% endif %}" />
+        {% endif %}
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {# Favicon implementation following google's best practices #}
+        <link rel="icon"
+              type="image/x-icon"
+              href="{% static 'images/favicon.ico' %}"
+              sizes="any">
+        <link rel="icon"
+              type="image/png"
+              sizes="16x16"
+              href="{% static 'ds_global/assets/favicon/favicon-16x16.png' %}">
+        <link rel="icon"
+              type="image/png"
+              sizes="32x32"
+              href="{% static 'ds_global/assets/favicon/favicon-32x32.png' %}">
+        <link rel="icon"
+              type="image/png"
+              sizes="96x96"
+              href="{% static 'ds_global/assets/favicon/favicon-96x96.png' %}">
+        <link rel="icon"
+              type="image/png"
+              sizes="128x128"
+              href="{% static 'ds_global/assets/favicon/favicon-128x128.png' %}">
+        <link rel="icon"
+              type="image/png"
+              sizes="196x196"
+              href="{% static 'ds_global/assets/favicon/favicon-196x196.png' %}">
+     
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        {% if request.in_preview_panel %}<base target="_blank">{% endif %}
+        {% tota11y %}
+        {# Preload critical font files - updated to v25 to match Google Fonts CDN #}
+        <link rel="preload"
+              href="https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHjx4wXg.woff2"
+              as="font"
+              type="font/woff2"
+              crossorigin>
+        <link rel="preload"
+              href="https://fonts.gstatic.com/s/lato/v25/S6u9w4BMUTPHh6UVSwiPGQ.woff2"
+              as="font"
+              type="font/woff2"
+              crossorigin>
+        {# Preload Google Fonts CSS - optimized to load only used weights (400-900 regular, 400+500 italic) #}
+        <link rel="preload"
+              href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=optional"
+              as="style"
+              onload="this.onload=null;this.rel='stylesheet'">
+        <noscript>
+            <link rel="stylesheet"
+                  href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=optional">
+        </noscript>
+        <link rel="preload"
+              href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=accessibility_new,add_circle,apps,arrow_back,arrow_downward,arrow_forward,arrow_left_alt,arrow_outward,arrow_right_alt,arrow_upward,attach_file,block,call,cancel,candlestick_chart,chat_bubble,check,check_circle,chevron_left,chevron_right,child_care,close,content_copy,credit_card,delete,directions_car,do_not_disturb_on,download,edit,error,event,filter_list,health_and_safety,home,info,keyboard_arrow_down,keyboard_arrow_up,location_on,login,logout,mail,menu,mic,more_horiz,more_vert,open_in_new,person,person_cancel,person_check,refresh,search,send,settings,sort,space_dashboard,sync,thumb_down,thumb_up,upload,visibility,visibility_off,warning,work&display=optional"
+              as="style"
+              onload="this.onload=null;this.rel='stylesheet'">
+        <noscript>
+            <link rel="stylesheet"
+                  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=accessibility_new,add_circle,apps,arrow_back,arrow_downward,arrow_forward,arrow_left_alt,arrow_outward,arrow_right_alt,arrow_upward,attach_file,block,call,cancel,candlestick_chart,chat_bubble,check,check_circle,chevron_left,chevron_right,child_care,close,content_copy,credit_card,delete,directions_car,do_not_disturb_on,download,edit,error,event,filter_list,health_and_safety,home,info,keyboard_arrow_down,keyboard_arrow_up,location_on,login,logout,mail,menu,mic,more_horiz,more_vert,open_in_new,person,person_cancel,person_check,refresh,search,send,settings,sort,space_dashboard,sync,thumb_down,thumb_up,upload,visibility,visibility_off,warning,work&display=optional">
+        </noscript>
+        {# Defer loading non-critical CSS #}
+        <link rel="preload"
+              href="{% static 'ds_global/css/styles.css' %}?v=1.14.3"
+              as="style"
+              onload="this.onload=null;this.rel='stylesheet'">
+        <noscript>
+            <link rel="stylesheet"
+                  href="{% static 'ds_global/css/styles.css' %}?v=1.14.3">
+        </noscript>
+        
+        <link rel="preload"
+              href="{% static 'css/styles.css' %}?v=1.0.5"
+              as="style"
+              onload="this.onload=null;this.rel='stylesheet'">
+        <link rel="preload"
+              href="{% static 'css/theme.css' %}?v=1.0.5"
+              as="style"
+              onload="this.onload=null;this.rel='stylesheet'">
+
+    <body class="gieds-js {% block body_class %} template-{{ page.get_verbose_name|slugify }} {% endblock body_class %}">
+        {% comment %} block body_top includes Google tag manger {% endcomment %}
+        {% wagtailuserbar %}
+        {% block body_top %}
+        {% endblock body_top %}
+        {% include "sprites/sprites.html" %}
+        <!-- header -->
+        {% include "main_header.html" with exclude_nav_search=exclude_nav_search search_expanded=False %}
+        <main id="main-content">
+            <!-- content -->
+            {% block content %}
+            {% endblock content %}
+        </main>
+        <!-- leave feedback -->
+        <!-- footer -->
+        {% block footer_container %}
+                <!-- footer -->
+          {% block footer %}
+              {% include "navigation/main_footer.html" %}
+          {% endblock footer %}
+    <!-- cookie preferences -->
+        {% endblock footer_container %}
+        {# Defer JavaScript loading #}
+        <script src="{% static 'js/front-theme.js' %}?v=1.0.2" defer></script>
+        {% block extra_js %}
+        {% endblock extra_js %}
+    </body>
+</html>

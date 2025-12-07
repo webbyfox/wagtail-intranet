@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="gi-layout-container">
+        <!-- content -->
+        <div class="gi-layout-container-3-column">
+            <!-- info section -->
+            <div class="gi-layout-column-2-3">
+                {% block info_section %}
+                    {% include "info_section/info_section.html" %}
+                {% endblock info_section %}
+            </div>
+            <div class="gi-layout-column-1-3">
+            </div>
+            <!-- end of info section -->
+            <div class="gi-layout-column-2-3">
+                {% block main_column %}
+                {% endblock main_column %}
+            </div>
+            <!-- sidebar -->
+            <div class="gi-layout-column-1-3">
+                {% block sidebar %}
+                    {% include "sidebar/sidebar.html" %}
+                {% endblock sidebar %}
+            </div>
+            <!-- end of sidebar -->
+        </div>
+        <!-- end of content -->
+    </div>
+{% endblock content %}

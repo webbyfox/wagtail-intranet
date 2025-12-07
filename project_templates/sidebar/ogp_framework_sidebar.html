@@ -1,0 +1,25 @@
+{% load wagtailcore_tags i18n %}
+{% if page.part_of or page.ogp_frameworks_category %}
+    <div class="sidebar-box gi-mb-9">
+        {% if page.part_of %}
+            <div class="gi-mb-9">
+                <h2 class="gi-heading-md">
+                    {% translate "Part of" %}
+                </h2>
+                {% for item in page.part_of %}
+                    <p class="gi-paragraph-md">
+                        <a class="gi-link" href="{{ item.url }}">{{ item.title }}</a>
+                    </p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% if page.ogp_frameworks_category %}
+            <h2 class="gi-heading-md">
+                {% translate "Frameworks category" %}
+            </h2>
+            <p class="gi-paragraph-md">
+                {{ page.ogp_frameworks_category.title }}
+            </p>
+        {% endif %}
+    </div>
+{% endif %}

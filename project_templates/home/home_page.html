@@ -1,0 +1,11 @@
+{% extends "standard_layout.html" %}
+{% load static wagtailcore_tags i18n wagtailimages_tags %}
+
+{% block main_column %}
+
+  <!-- body -->
+  
+    {% include_block page.body|richtext %}
+
+  <!-- end of body -->
+{% endblock main_column %}

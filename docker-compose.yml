@@ -1,0 +1,40 @@
+services:
+
+  postgres:
+    extends:
+      file: common-services.yml
+      service: postgres
+
+  intranet:
+    image: 801658275039.dkr.ecr.eu-west-1.amazonaws.com/ogcio/intranet:latest
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+      target: dev
+    environment:
+      - ALLOWED_HOSTS=*
+      - DATABASE_URL=postgres://main:password@postgres.db/main
+      - WAGTAILADMIN_BASE_URL=http://localhost:8000
+    tmpfs:
+      - /tmp # writable temp space for temp files
+    ports:
+      - "8000:8000"
+    volumes: 
+      - .:/app
+      - staticfiles:/app/staticfiles
+      - media:/app/media
+    entrypoint: >
+      /bin/sh -c "python manage.py collectstatic --noinput && python manage.py migrate && python manage.py runserver 0:8000"
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  
+
+
+
+volumes:
+  pgdata:
+  staticfiles:
+  media:

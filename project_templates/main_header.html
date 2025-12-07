@@ -1,0 +1,99 @@
+{% load wagtailcore_tags   static i18n %}
+<header id="GovieHeader"
+        class="gi-header gi-bg-color-surface-system-primary-default"
+        data-module="gieds-header">
+    <div id="HeaderContainer" class="gi-layout-container-max-l gi-order-2">
+        <div class="gi-header-menu">
+            <div>
+                <div class="gi-header-logo gi-header-logo-default">
+                    {% wagtail_site as current_site %}
+                    <a href="{% pageurl current_site.root_page.localized %}"
+                       aria-label="{% translate "Go to the home page" %}">
+                        <picture>
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="175"
+                                 height="70"
+                                 viewBox="0 0 136 48"
+                                 fill="none"
+                                 aria-hidden="true">
+                                <use href="#header-logo-lg"></use>
+                            </svg>
+                        </picture>
+                    </a>
+                </div>
+                <div class="gi-header-title gi-hidden"></div>
+            </div>
+            <div class="gi-flex gi-items-center gi-gap-2 md:gi-gap-4 gi-flex-none">
+              
+                <div class="gi-hidden lg:gi-block">
+                    <div class="gi-header-divider"></div>
+                </div>
+                {% comment %} search in nav {% endcomment %}
+                {% if exclude_nav_search|default:False is False %}
+                    <div class="gi-hidden lg:gi-block">
+                        <label class="gi-header-tool-item gi-text-white gi-stroke-white gi-header-tool-item-default"
+                               for="SearchTrigger"
+                               aria-label="Search"
+                               id="SearchInNavDropDown">
+                            <input class="gi-header-tool-item-input"
+                                   data-index="3"
+                                   type="button"
+                                   aria-label="{% translate "Open search" %}"
+                                   data-open="false">
+                            <span class="label">{% translate "Search" %}</span>
+                            <span class="material-symbols-outlined gi-text-[24px] gi-block govie-icon"
+                                  role="alert"
+                                  id="SearchIconInNav">search</span>
+                            <span class="material-symbols-outlined gi-text-[24px] gi-block gi-hidden close-icon govie-icon"
+                                  role="alert"
+                                  id="CloseIconInNav">close</span>
+                        </label>
+                    </div>
+                {% endif %}
+                <div class="gi-block lg:gi-hidden">
+                    <label class="gi-header-tool-item gi-text-white gi-stroke-white gi-header-tool-item-default"
+                           for="MobileMenuLabel"
+                           aria-label="menu"
+                           id="TrigerMobileMenu">
+                        <input class="gi-header-tool-item-input"
+                               data-index="4"
+                               type="button"
+                               data-open="false">
+                        <span class="material-symbols-outlined gi-text-[24px] gi-block govie-icon"
+                              role="alert"
+                              id="ItemIconActionTrigger-4">menu</span>
+                        <span class="material-symbols-outlined gi-text-[24px] gi-block gi-hidden close-icon govie-icon"
+                              role="alert"
+                              id="ItemCloseTrigger-4">close</span>
+                    </label>
+                </div>
+                {% comment %} end of mobile menu trigger {% endcomment %}
+            </div>
+        </div>
+    </div>
+    {% comment %} mobile nav {% endcomment %}
+    <div data-module="gieds-drawer-custom" id="MobileNav">
+        <div data-element="modal"
+             class="gi-modal gi-modal-close"
+             data-position="right"
+             data-open="false"
+             aria-hidden="true">
+            <div data-element="modal-container"
+                 class="gi-modal-container-control gi-modal-container gi-modal-container-right gi-drawer-container">
+                <div class="gi-py-4 xs:gi-py-6">
+                    <button data-element="drawer-close-button"
+                            class="gi-btn gi-icon-btn-small gi-btn-flat-dark gi-modal-icon">
+                        <span class="material-symbols-outlined gi-text-[16px] gi-block govie-icon"
+                              role="alert">close</span>
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    {% comment %} end of mobile nav {% endcomment %}
+    {% comment %} search dropdown {% endcomment %}
+
+    {% comment %} end of search dropdown {% endcomment %}
+</header>
+<script src="{% static 'js/header.js' %}?v=1.0.0" defer></script>

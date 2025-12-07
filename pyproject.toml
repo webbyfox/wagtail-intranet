@@ -1,0 +1,39 @@
+[tool.poetry]
+name = "intranet"
+version = "0.1.0"
+description = "OGCIO intranet."
+authors = ["Rizwan Mansuri <rizwan.mansuri@globallogic.com>"]
+readme = "README.md"
+package-mode = false
+
+
+[tool.poetry.dependencies]
+python = "^3.12"
+wagtail = "7.2.1"
+django = "^5.2.8"
+dj-database-url = "^2.2.0"
+psycopg = {extras = ["binary", "pool"], version = "^3.2.1"}
+wagtail-localize = "^1.9"
+wagtail-accessibility = "^2.0.0"
+
+
+[tool.poetry.group.server]
+optional = true
+
+
+[tool.poetry.group.server.dependencies]
+gunicorn = "^22.0.0"
+
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^3.7.1"
+bandit = {extras = ["toml"], version = "^1.7.9"}
+flake8 = "^7.1.0"
+time-machine = "^2.16.0"
+django-debug-toolbar = "^4.4.6"
+django-stubs = "^5.1.1"
+polib = "^1.2.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

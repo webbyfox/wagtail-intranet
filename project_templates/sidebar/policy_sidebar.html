@@ -1,0 +1,35 @@
+{% load wagtailcore_tags i18n %}
+{% if page.policies or page.part_of_by_type %}
+    <div class="sidebar-box gi-mb-9">
+        {% if page.part_of_by_type %}
+            <div class="part-of-container">
+                <h2 class="gi-heading-md gi-mb-2">
+                    {% translate "Part of" %}
+                </h2>
+                {% for page_type_title, related_pages in page.part_of_by_type.items %}
+                    <div class="gi-mb-9">
+                        <h3 class="gi-heading-sm">
+                            {{ page_type_title }}
+                        </h3>
+                        <ul class="gi-list">
+                            {% for page in related_pages %}
+                                <li>
+                                    <a class="gi-link" href="{% pageurl page %}">{{ page.title }}</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <div class="gi-mb-2">
+            <h2 class="gi-heading-md">
+                {% translate "Related content" %}
+            </h2>
+            <div class="gi-list">
+                <a href="{% url 'publications-search' %}?related_policy={{ page.title }}"
+                   class="gi-link">{% translate "Publications relating to this policy" %}</a>
+            </div>
+        </div>
+    </div>
+{% endif %}

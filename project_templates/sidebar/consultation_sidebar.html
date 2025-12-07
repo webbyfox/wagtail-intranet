@@ -1,0 +1,31 @@
+{% load wagtailcore_tags i18n %}
+{% if page.part_of_by_type or page.policies %}
+    <div class="sidebar-box gi-mb-9">
+        <div class="part-of-container">
+            <h2 class="gi-heading-md gi-mb-2">{% translate "Part of" %}</h2>
+            {% for page_type_title, related_pages in page.part_of_by_type.items %}
+                <div class=" {% if not forloop.last %}gi-mb-9{% else %}""{% endif %} ">
+                    <h3 class="gi-heading-sm">{{ page_type_title }}</h3>
+                    <ul class="gi-list">
+                        {% for page in related_pages %}
+                            <li>
+                                <a class="gi-link" href="{% pageurl page %}">{{ page.title }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+            {% if page.policies %}
+                <h3 class="gi-heading-sm gi-mt-2">{% translate "Policy areas" %}</h3>
+                <ul class="gi-list">
+                    {% for policy in page.policies %}
+                        <li>
+                            <a class="gi-link"
+                               href="{% url 'consultation-search' %}?policy_areas={{ policy.title }}">{{ policy.title }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
